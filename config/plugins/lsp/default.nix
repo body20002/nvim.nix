@@ -4,7 +4,6 @@
   ...
 }: {
   imports = [
-    ./lintting.nix
     ./autocomplete.nix
   ];
 
@@ -104,6 +103,7 @@
         clangd.enable = true;
         docker_compose_language_service.enable = true;
         dockerls.enable = true;
+        eslint.enable = true;
         gopls.enable = true;
         kotlin_language_server.enable = true;
         lua_ls.enable = true;
@@ -114,6 +114,7 @@
           };
         };
         nixd.enable = true;
+        oxlint.enable = true;
         pyright = {
           enable = true;
           config = {
@@ -162,6 +163,13 @@
         phan.enable = true;
       };
   };
+
+  # Install the narrow notification filter before Nixvim enables any server.
+  extraConfigLuaPre = ''
+    require("lsp-startup-guard").setup()
+  '';
+
+  extraFiles."lua/lsp-startup-guard.lua".source = ./startup-guard.lua;
 
   plugins = {
     lspconfig.enable = true;
